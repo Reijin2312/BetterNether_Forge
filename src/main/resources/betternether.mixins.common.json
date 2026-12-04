@@ -27,7 +27,6 @@
     "PlayerEntityMixin",
     "PortalShapeMixin",
     "RecipeManagerAccessor",
-    "RecipeManagerMixin",
     "SmithingTransformRecipeMixin",
     "StructureMixin"
   ],
