@@ -20,6 +20,18 @@ public class NetherGameRules {
                     GameRuleFactory.createBooleanRule(true)
             );
 
+    public static final GameRules.Key<GameRules.BooleanValue> GROW_LARGE_WILLOWS = GameRuleRegistry.register(
+            "growLargeWillows",
+            GameRules.Category.UPDATES,
+            GameRuleFactory.createBooleanRule(true)
+    );
+
+    public static final GameRules.Key<GameRules.BooleanValue> GROW_LARGE_ANCHOR_TREES = GameRuleRegistry.register(
+            "growLargeAnchorTrees",
+            GameRules.Category.UPDATES,
+            GameRuleFactory.createBooleanRule(false)
+    );
+
     public static void ensureStaticallyLoaded() {
     }
 }
