@@ -9,6 +9,7 @@ import org.betterx.worlds.together.tag.v3.CommonBlockTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -25,7 +26,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -120,9 +120,6 @@ public class RubyFire extends Enchantment {
 
     private static final Map<Item, BlastingRecipe> FIRE_CONVERSIONS = new HashMap<>();
     public static final ThreadLocal<List<ItemStack>> convertedDrops = ThreadLocal.withInitial(ArrayList::new);
-    private static final boolean LOG_RUBY_FIRE = Boolean.parseBoolean(
-            System.getProperty("betternether.rubyfire.log", "true")
-    );
 
     public static boolean getDrops(
             BlockState brokenBlock,
@@ -132,26 +129,15 @@ public class RubyFire extends Enchantment {
             ItemStack breakingItem
     ) {
         final int fireLevel = EnchantmentHelper.getItemEnchantmentLevel(NetherEnchantments.RUBY_FIRE, breakingItem);
-        if (fireLevel > 0) {
-            log(
-                    "RubyFire: start block={} tool={} fireLevel={}",
-                    brokenBlock.getBlock(),
-                    breakingItem.getItem(),
-                    fireLevel
-            );
-            int silkLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SILK_TOUCH, breakingItem);
-            if (silkLevel > 0) {
-                log("RubyFire: silk_touch={} -> skip", silkLevel);
-                return false;
-            }
+        // Silk Touch asks for the block itself, so it wins: no smelting, and the vanilla drops (and
+        // the vanilla "no XP with Silk Touch") apply unchanged.
+        if (fireLevel > 0 && !EnchantmentHelper.hasSilkTouch(breakingItem)) {
             if (FIRE_CONVERSIONS.isEmpty()) buildConversionTable(level);
-            log("RubyFire: conversion table size={}", FIRE_CONVERSIONS.size());
 
             boolean didConvert = false;
-            int xpDrop = 0;
+            float xpDrop = 0;
             try {
                 final List<ItemStack> drops = Block.getDrops(brokenBlock, level, blockPos, null, player, breakingItem);
-                log("RubyFire: drops={}", drops);
                 convertedDrops.get().clear();
 
                 for (ItemStack stack : drops) {
@@ -159,12 +145,7 @@ public class RubyFire extends Enchantment {
                     if (result != null) {
                         didConvert = true;
                         final ItemStack resultStack = result.getResultItem(level.registryAccess());
-                        log(
-                                "RubyFire: convert {} -> {}",
-                                stack.getItem(),
-                                resultStack.getItem()
-                        );
-                        xpDrop += result.getExperience();
+                        xpDrop += result.getExperience() * stack.getCount();
                         convertedDrops.get()
                                       .add(new ItemStack(
                                               resultStack.getItem(),
@@ -179,7 +160,6 @@ public class RubyFire extends Enchantment {
             }
 
             if (didConvert) {
-                log("RubyFire: convertedDrops={} xpDrop={}", convertedDrops.get(), xpDrop);
                 if (xpDrop > 0) {
                     popExperience(level, blockPos, xpDrop);
                 }
@@ -188,24 +168,33 @@ public class RubyFire extends Enchantment {
                 convertedDrops.get().clear();
                 return true;
             }
-            log("RubyFire: no conversion matched");
             convertedDrops.get().clear();
         }
 
         return false;
     }
 
-    private static void popExperience(ServerLevel level, BlockPos blockPos, int amount) {
+    /**
+     * Pays out smelting XP the way a furnace does: recipe XP is fractional (raw iron 0.7, quartz 0.2),
+     * so the whole part is awarded and the remainder is a chance at one more point.
+     */
+    private static void popExperience(ServerLevel level, BlockPos blockPos, float amount) {
         if (level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
-            ExperienceOrb.award(level, Vec3.atCenterOf(blockPos), amount);
+            int xp = Mth.floor(amount);
+            final float fraction = Mth.frac(amount);
+            if (fraction != 0.0f && level.getRandom().nextFloat() < fraction) {
+                xp++;
+            }
+            if (xp > 0) {
+                ExperienceOrb.award(level, Vec3.atCenterOf(blockPos), xp);
+            }
         }
     }
 
     private static void buildConversionTable(ServerLevel level) {
-        final List<BlastingRecipe> blastingRecipes = level.getRecipeManager()
-                                                          .getAllRecipesFor(RecipeType.BLASTING);
-        log("RubyFire: blasting recipes={}", blastingRecipes.size());
-        for (BlastingRecipe r : blastingRecipes) {
+        final List<BlastingRecipe> recipes = level.getRecipeManager()
+                                                  .getAllRecipesFor(RecipeType.BLASTING);
+        for (BlastingRecipe r : recipes) {
             for (Ingredient ingredient : r.getIngredients()) {
                 for (ItemStack stack : ingredient.getItems()) {
                     if (stack.getItem() instanceof BlockItem blitem) {
@@ -216,13 +205,6 @@ public class RubyFire extends Enchantment {
                     FIRE_CONVERSIONS.put(stack.getItem(), r);
                 }
             }
-        }
-        log("RubyFire: conversion table built size={}", FIRE_CONVERSIONS.size());
-    }
-
-    private static void log(String message, Object... params) {
-        if (LOG_RUBY_FIRE) {
-            BetterNether.LOGGER.info(message, params);
         }
     }
 }
