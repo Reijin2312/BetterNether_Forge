@@ -8,12 +8,14 @@ import org.betterx.bclib.api.v2.levelgen.structures.StructureWorldNBT;
 import org.betterx.bclib.api.v3.levelgen.features.BCLFeature;
 import org.betterx.bclib.api.v3.levelgen.features.BCLPlacedFeatureBuilder;
 import org.betterx.bclib.api.v3.levelgen.features.config.TemplateFeatureConfig;
+import org.betterx.bclib.api.v3.levelgen.features.placement.PlacementModifiers;
 import org.betterx.betternether.BN;
 import org.betterx.betternether.BetterNether;
 import org.betterx.betternether.config.Configs;
 import org.betterx.betternether.registry.features.configured.*;
 import org.betterx.betternether.registry.features.placed.*;
 import org.betterx.betternether.world.features.*;
+import org.betterx.betternether.world.structures.city.AvoidNetherCity;
 import org.betterx.betternether.world.structures.city.CityStructure;
 
 import net.minecraft.core.Holder;
@@ -33,6 +35,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
 import com.google.common.collect.Lists;
 
@@ -40,6 +43,11 @@ import java.util.List;
 import net.minecraftforge.registries.RegisterEvent;
 
 public class NetherFeatures {
+    public static final PlacementModifierType<AvoidNetherCity> AVOID_NETHER_CITY = PlacementModifiers.register(
+            BN.id("avoid_nether_city"),
+            AvoidNetherCity.CODEC
+    );
+
     public static Feature<NoneFeatureConfiguration> JELLYFISH_MUSHROOM;
     public static Feature<NoneFeatureConfiguration> OBSIDIAN_CRYSTAL;
     public static Feature<NoneFeatureConfiguration> WART_BUSH;

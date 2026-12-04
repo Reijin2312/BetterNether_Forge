@@ -16,7 +16,6 @@ import org.betterx.betternether.blocks.*;
 import org.betterx.betternether.blocks.complex.*;
 import org.betterx.betternether.blocks.complex.slots.VanillaNetherWood;
 import org.betterx.betternether.blocks.complex.slots.VanillaWood;
-import org.betterx.betternether.config.Configs;
 import org.betterx.betternether.recipes.RecipesHelper;
 import org.betterx.betternether.registry.features.configured.NetherVines;
 import org.betterx.worlds.together.tag.v3.CommonBlockTags;
@@ -741,7 +740,7 @@ public class NetherBlocks extends BlockRegistry {
     );
 
     protected NetherBlocks() {
-        super(Configs.BLOCKS);
+        super();
     }
 
     @NotNull
