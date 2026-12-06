@@ -1,5 +1,7 @@
 package org.betterx.betternether.tab;
 
+import org.betterx.bclib.config.WoodenContent;
+import net.minecraft.world.item.BlockItem;
 import org.betterx.bclib.creativetab.BCLCreativeTab;
 import org.betterx.bclib.creativetab.BCLCreativeTabManager;
 import org.betterx.bclib.items.complex.EquipmentSet;
@@ -22,6 +24,7 @@ public class CreativeTabs {
                              .setIcon(NetherItems.BLACK_APPLE)
                              .build()
                              .createBlockTab(NetherBlocks.JUNGLE_GRASS)
+                             .setPredicate(item -> item instanceof BlockItem && WoodenContent.visibleInCreative(item))
                              .build()
                              .createItemsTab(NetherItems.FLAMING_RUBY_SET.getSlot(EquipmentSet.PICKAXE_SLOT))
                              .build()

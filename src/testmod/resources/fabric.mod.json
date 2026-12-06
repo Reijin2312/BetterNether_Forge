@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "betternether_testmod",
+  "version": "1.0.0",
+  "name": "BetterNether 1.20.1 regression tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["org.betterx.betternether.gametest.BetterNetherGameTests",
+      "org.betterx.betternether.gametest.BetterNetherContentGameTests",
+      "org.betterx.betternether.gametest.BetterNetherSurvivalGameTests"]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "fabric-gametest-api-v1": "*",
+    "betternether": "*"
+  }
+}

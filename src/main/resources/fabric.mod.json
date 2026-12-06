@@ -46,9 +46,10 @@
       "1.20",
       "1.20.1"
     ],
-    "bclib": "20.0.x"
+    "bclib": "20.0.x >=20.0.18"
   },
   "breaks": {
+        "vanillabackport": "<1.2.2",
     "bclib": "<20.0.13"
   },
   "custom": {

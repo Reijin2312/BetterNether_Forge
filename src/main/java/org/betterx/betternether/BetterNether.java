@@ -9,6 +9,7 @@ import org.betterx.betternether.config.Config;
 import org.betterx.betternether.config.Configs;
 import org.betterx.betternether.enchantments.ObsidianBreaker;
 import org.betterx.betternether.loot.BNLoot;
+import org.betterx.betternether.menu.NetherBrewingStandMenu;
 import org.betterx.betternether.recipes.IntegrationRecipes;
 import org.betterx.betternether.registry.*;
 import org.betterx.betternether.registry.features.configured.NetherVegetation;
@@ -42,6 +43,7 @@ public class BetterNether implements ModInitializer {
         NetherEnchantments.ensureStaticallyLoaded();
         NetherBlocks.register();
         BlockEntitiesRegistry.register();
+        NetherBrewingStandMenu.register();
         NetherItems.register();
         NetherTemplates.ensureStaticallyLoaded();
         NetherEntities.register();

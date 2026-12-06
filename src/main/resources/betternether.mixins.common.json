@@ -3,11 +3,12 @@
   "package": "org.betterx.betternether.mixin.common",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "FarmersDelightCabinetTypeMixin",
     "AbstractFurnaceBlockEntityMixin",
     "BlockAgeProcessorMixin",
     "BlockBehaviourAccessor",
     "BlockBehaviourMixin",
-    "BrewingRecipeRegistryMixin",
+    "BrewingStandIngredientSlotMixin",
     "CraftingScreenHandlerMixin",
     "DefaultAttributeRegistryMixin",
     "DeltaFeatureMixin",
