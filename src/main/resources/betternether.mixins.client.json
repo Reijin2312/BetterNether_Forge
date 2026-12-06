@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "betternether.refmap.json",
   "client": [
+    "BackportSpearItemRendererMixin",
     "AbstractSoundInstanceAccessor",
     "LavaFluidMixin",
     "MinecraftClientMixin",

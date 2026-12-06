@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betternether:nether_sakura_cabinet",
+      "required": false
+    }
+  ]
+}

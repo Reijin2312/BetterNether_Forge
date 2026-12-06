@@ -1,0 +1,21 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "woodworks"
+        }
+      ],
+      "recipe": {
+        "type": "woodworks:sawmill",
+        "ingredient": {
+          "item": "betternether:mushroom_fir_planks"
+        },
+        "result": "betternether:mushroom_fir_ladder",
+        "count": 1
+      }
+    }
+  ]
+}

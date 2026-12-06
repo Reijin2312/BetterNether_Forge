@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "vanillabackport"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "group": "spear",
+        "key": {
+          "#": {
+            "item": "betternether:cincinnasite_ingot"
+          },
+          "I": {
+            "item": "betternether:nether_reed_stem"
+          }
+        },
+        "pattern": [
+          "  #",
+          " I ",
+          "I  "
+        ],
+        "result": {
+          "item": "betternether:cincinnasite_spear"
+        }
+      }
+    }
+  ]
+}

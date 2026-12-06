@@ -1,0 +1,21 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "woodworks"
+        }
+      ],
+      "recipe": {
+        "type": "woodworks:sawmill",
+        "ingredient": {
+          "item": "betternether:nether_sakura_planks"
+        },
+        "result": "betternether:nether_sakura_ladder",
+        "count": 1
+      }
+    }
+  ]
+}

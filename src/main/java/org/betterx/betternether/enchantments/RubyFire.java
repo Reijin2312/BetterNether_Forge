@@ -1,6 +1,5 @@
 package org.betterx.betternether.enchantments;
 
-import org.betterx.betternether.BetterNether;
 import org.betterx.betternether.MHelper;
 import org.betterx.betternether.items.NetherArmor;
 import org.betterx.betternether.items.materials.BNToolMaterial;
@@ -11,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -21,7 +21,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.BlastingRecipe;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentCategory;
@@ -32,7 +31,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -118,7 +116,6 @@ public class RubyFire extends Enchantment {
     }
 
 
-    private static final Map<Item, BlastingRecipe> FIRE_CONVERSIONS = new HashMap<>();
     public static final ThreadLocal<List<ItemStack>> convertedDrops = ThreadLocal.withInitial(ArrayList::new);
 
     public static boolean getDrops(
@@ -129,11 +126,8 @@ public class RubyFire extends Enchantment {
             ItemStack breakingItem
     ) {
         final int fireLevel = EnchantmentHelper.getItemEnchantmentLevel(NetherEnchantments.RUBY_FIRE, breakingItem);
-        // Silk Touch asks for the block itself, so it wins: no smelting, and the vanilla drops (and
-        // the vanilla "no XP with Silk Touch") apply unchanged.
+        // Silk Touch asks for the block itself, so it wins over Ruby Fire.
         if (fireLevel > 0 && !EnchantmentHelper.hasSilkTouch(breakingItem)) {
-            if (FIRE_CONVERSIONS.isEmpty()) buildConversionTable(level);
-
             boolean didConvert = false;
             float xpDrop = 0;
             try {
@@ -141,22 +135,20 @@ public class RubyFire extends Enchantment {
                 convertedDrops.get().clear();
 
                 for (ItemStack stack : drops) {
-                    BlastingRecipe result = FIRE_CONVERSIONS.get(stack.getItem());
+                    BlastingRecipe result = findBlastingRecipe(level, stack);
                     if (result != null) {
                         didConvert = true;
                         final ItemStack resultStack = result.getResultItem(level.registryAccess());
                         xpDrop += result.getExperience() * stack.getCount();
-                        convertedDrops.get()
-                                      .add(new ItemStack(
-                                              resultStack.getItem(),
-                                              resultStack.getCount() * stack.getCount()
-                                      ));
+                        ItemStack converted = resultStack.copy();
+                        converted.setCount(resultStack.getCount() * stack.getCount());
+                        convertedDrops.get().add(converted);
                     } else {
                         convertedDrops.get().add(stack);
                     }
                 }
             } catch (Exception e) {
-                BetterNether.LOGGER.error("Unable to get Drops for " + breakingItem, e);
+                org.betterx.betternether.BetterNether.LOGGER.error("Unable to get Drops for " + breakingItem, e);
             }
 
             if (didConvert) {
@@ -191,20 +183,12 @@ public class RubyFire extends Enchantment {
         }
     }
 
-    private static void buildConversionTable(ServerLevel level) {
-        final List<BlastingRecipe> recipes = level.getRecipeManager()
-                                                  .getAllRecipesFor(RecipeType.BLASTING);
-        for (BlastingRecipe r : recipes) {
-            for (Ingredient ingredient : r.getIngredients()) {
-                for (ItemStack stack : ingredient.getItems()) {
-                    if (stack.getItem() instanceof BlockItem blitem) {
-                        if (blitem.getBlock().defaultBlockState().is(CommonBlockTags.IS_OBSIDIAN)) {
-                            continue;
-                        }
-                    }
-                    FIRE_CONVERSIONS.put(stack.getItem(), r);
-                }
-            }
+    private static BlastingRecipe findBlastingRecipe(ServerLevel level, ItemStack stack) {
+        if (stack.getItem() instanceof BlockItem blockItem
+                && blockItem.getBlock().defaultBlockState().is(CommonBlockTags.IS_OBSIDIAN)) {
+            return null;
         }
+        return level.getRecipeManager().getRecipeFor(RecipeType.BLASTING, new SimpleContainer(stack), level)
+                .orElse(null);
     }
 }

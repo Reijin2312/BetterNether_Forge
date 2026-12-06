@@ -5,6 +5,7 @@ buildscript {
             maven { url "https://plugins.gradle.org/m2/" }
         }
         dependencies {
+
             classpath "com.modrinth.minotaur:Minotaur:2.+"
             classpath "gradle.plugin.com.matthewprenger:CurseGradle:1.4.0"
         }
@@ -56,6 +57,10 @@ def local_bclib = findProject(':BCLib') != null
 def local_wunderlib = findProject(':WunderLib') != null
 
 repositories {
+    maven {
+        url "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
     maven { url "https://maven.minecraftforge.net" }
     maven { url "https://maven.dblsaiko.net/" }
     maven { url "https://maven.shedaniel.me/" }
@@ -67,8 +72,15 @@ repositories {
     maven { url 'https://maven.ambertation.de/releases' }
     maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url "https://www.cursemaven.com" }
-    maven { url "https://api.modrinth.com/maven" }
     flatDir { dirs 'libs' }
+}
+
+sourceSets {
+    gametest {
+        java.srcDir 'src/gametest/java'
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += output + main.runtimeClasspath
+    }
 }
 
 minecraft {
@@ -85,6 +97,18 @@ minecraft {
             property "forge.logging.markers", "REGISTRIES"
             property "forge.logging.console.level", "debug"
         }
+        gameTestServer {
+            workingDirectory project.file("build/gametest")
+            property "forge.logging.markers", "REGISTRIES"
+            property "forge.logging.console.level", "info"
+            property "forge.enabledGameTestNamespaces", project.mod_id
+            mods {
+                betternether {
+                    source sourceSets.main
+                    source sourceSets.gametest
+                }
+            }
+        }
         data {
             workingDirectory project.file("run")
             args "--mod", project.mod_id,
@@ -97,6 +121,8 @@ minecraft {
 
 mixin {
     add sourceSets.main, "${project.mod_id}.refmap.json"
+    config "betternether.mixins.common.json"
+    config "betternether.mixins.client.json"
 }
 
 sourceSets {
@@ -147,12 +173,18 @@ tasks.named("syncGeneratedResources") {
     mustRunAfter(tasks.named("syncConnectorWorldgenCompat"))
 }
 
+tasks.matching { it.name == "compileGametestJava" }.configureEach {
+    mustRunAfter(tasks.named("syncGeneratedResources"))
+}
+
 tasks.matching { it.name == "runData" }.configureEach {
     finalizedBy(tasks.named("syncConnectorWorldgenCompat"))
     finalizedBy(tasks.named("syncGeneratedResources"))
 }
 
 dependencies {
+    compileOnly fg.deobf("maven.modrinth:farmers-delight:SiIpcZzM")
+    compileOnly fg.deobf("maven.modrinth:vanillabackport:oWVWW4Xg")
     minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
 
     annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
@@ -215,11 +247,13 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    def refmapOutput = layout.buildDirectory.file("resources/main/${refmapName}")
-    outputs.file(refmapOutput)
-
     options.encoding = "UTF-8"
     it.options.release = 17
+}
+
+tasks.named("compileJava", JavaCompile) {
+    def refmapOutput = layout.buildDirectory.file("resources/main/${refmapName}")
+    outputs.file(refmapOutput)
 
     doFirst {
         def args = options.compilerArgs

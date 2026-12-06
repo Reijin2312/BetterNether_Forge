@@ -1,0 +1,21 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "woodworks"
+        }
+      ],
+      "recipe": {
+        "type": "woodworks:sawmill",
+        "ingredient": {
+          "item": "betternether:gloomwood_planks"
+        },
+        "result": "betternether:gloomwood_ladder",
+        "count": 1
+      }
+    }
+  ]
+}
