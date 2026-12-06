@@ -1,0 +1,30 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "farmersdelight"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "group": "fd_cabinet",
+        "key": {
+          "P": {
+            "item": "betternether:gloomwood_transition_planks"
+          }
+        },
+        "pattern": [
+          "PPP",
+          "P P",
+          "PPP"
+        ],
+        "result": {
+          "item": "betternether:gloomwood_transition_cabinet"
+        }
+      }
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import org.betterx.betternether.config.Config;
 import org.betterx.betternether.config.Configs;
 import org.betterx.betternether.enchantments.ObsidianBreaker;
 import org.betterx.betternether.loot.BNLoot;
+import org.betterx.betternether.menu.NetherBrewingStandMenu;
 import org.betterx.betternether.recipes.IntegrationRecipes;
 import org.betterx.betternether.registry.*;
 import org.betterx.betternether.tab.CreativeTabs;
@@ -38,6 +39,7 @@ public class BetterNether {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         // Avoid eager block/item class loading here; it can trip registry freeze in datagen.
         modBus.addListener(EventPriority.HIGHEST, this::ensureStructuresLoaded);
+        modBus.addListener(NetherBrewingStandMenu::register);
         modBus.addListener(NetherEntities::onRegister);
         modBus.addListener(NetherParticles::onRegister);
         modBus.addListener(NetherPoiTypes::onRegister);

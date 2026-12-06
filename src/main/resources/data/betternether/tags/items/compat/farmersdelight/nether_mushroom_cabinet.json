@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "betternether:nether_mushroom_cabinet",
+      "required": false
+    }
+  ]
+}

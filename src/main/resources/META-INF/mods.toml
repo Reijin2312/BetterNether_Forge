@@ -52,3 +52,10 @@ config="betternether.mixins.common.json"
 
 [[mixins]]
 config="betternether.mixins.client.json"
+
+[[dependencies.${mod_id}]]
+modId="vanillabackport"
+mandatory=false
+versionRange="[1.2.2,)"
+ordering="NONE"
+side="BOTH"

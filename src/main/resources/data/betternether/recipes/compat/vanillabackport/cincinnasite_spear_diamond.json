@@ -1,0 +1,28 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "vanillabackport"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smithing_transform",
+        "addition": {
+          "item": "minecraft:diamond"
+        },
+        "base": {
+          "item": "betternether:cincinnasite_spear"
+        },
+        "result": {
+          "item": "betternether:cincinnasite_spear_diamond"
+        },
+        "template": {
+          "item": "betternether:cincinnasite_diamond_upgrade_smithing_template"
+        }
+      }
+    }
+  ]
+}

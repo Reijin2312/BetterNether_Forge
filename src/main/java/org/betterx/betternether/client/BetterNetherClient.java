@@ -1,5 +1,9 @@
 package org.betterx.betternether.client;
 
+import org.betterx.betternether.menu.NetherBrewingStandMenu;
+import net.minecraft.client.gui.screens.inventory.BrewingStandScreen;
+import net.minecraft.client.gui.screens.MenuScreens;
+
 import org.betterx.betternether.BetterNether;
 import org.betterx.betternether.blocks.BNRenderLayer;
 import org.betterx.betternether.config.screen.ConfigScreen;
@@ -28,6 +32,7 @@ public class BetterNetherClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            MenuScreens.register(NetherBrewingStandMenu.TYPE, BrewingStandScreen::new);
             ClientOptions.init();
             registerRenderLayers();
             ModLoadingContext.get()

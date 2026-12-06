@@ -30,6 +30,8 @@ public class NetherTags {
     );
 
     public static void register() {
+        TagManager.BLOCKS.addOptionalOtherTags(BlockTags.MINEABLE_WITH_AXE,
+                TagManager.BLOCKS.makeTag(BetterNether.MOD_ID, "farmers_delight_cabinets"));
         TagManager.BLOCKS.add(NETHER_SAND, Blocks.SOUL_SAND);
         TagManager.BLOCKS.add(BlockTags.BEACON_BASE_BLOCKS, NetherBlocks.NETHER_RUBY_BLOCK);
 

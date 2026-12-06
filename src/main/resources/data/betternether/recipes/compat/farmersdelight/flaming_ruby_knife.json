@@ -1,0 +1,28 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "farmersdelight"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:smithing_transform",
+        "base": {
+          "item": "betternether:nether_ruby_knife"
+        },
+        "addition": {
+          "item": "minecraft:sculk_catalyst"
+        },
+        "template": {
+          "item": "betternether:flaming_ruby_upgrade_smithing_template"
+        },
+        "result": {
+          "item": "betternether:flaming_ruby_knife"
+        }
+      }
+    }
+  ]
+}
