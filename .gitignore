@@ -4,6 +4,9 @@
 .gradle-local/
 .gradle-user-home/
 build/
+# This package is source. The rule above also matches its directory name.
+!src/main/java/org/betterx/betternether/world/tree/build/
+!src/main/java/org/betterx/betternether/world/tree/build/**
 out/
 classes/
 
