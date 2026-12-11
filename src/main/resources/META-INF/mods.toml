@@ -15,7 +15,7 @@ logoFile="assets/betternether/icon.png"
 [[dependencies.${mod_id}]]
 modId="forge"
 mandatory=true
-versionRange="[${forge_version},)"
+versionRange="[${forge_minimum_version},)"
 ordering="NONE"
 side="BOTH"
 
