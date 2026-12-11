@@ -26,8 +26,8 @@ body:
   - type: input
     id: bn_version
     attributes:
-      label: BetterNether (Forge)
-      description: What version of BetterNether (Forge) are you running?
+      label: BetterNether
+      description: What version of BetterNether are you running?
       placeholder: 20.0.*
     validations:
       required: true
@@ -35,20 +35,41 @@ body:
   - type: input
     id: bclib_version
     attributes:
-      label: BCLib (Forge)
-      description: What version of BCLib (Forge) are you running?
+      label: BCLib
+      description: What version of BCLib are you running?
       placeholder: 20.0.*
     validations:
       required: true
 
-  - type: input
-    id: forge_version
+  - type: dropdown
+    id: mod_loader
     attributes:
-      label: Forge
-      description: What version of Forge are you using?
-      placeholder: 47.x.x
+      label: "Mod loader"
+      description: "Which mod loader are you using?"
+      options:
+        - Forge
+        - Fabric
+        - Quilt
     validations:
       required: true
+
+  - type: input
+    id: loader_version
+    attributes:
+      label: "Mod loader version"
+      description: "Enter the exact version of the selected mod loader."
+      placeholder: "Forge 47.x / Fabric Loader 0.x / Quilt Loader 0.x"
+    validations:
+      required: true
+
+  - type: input
+    id: loader_api_version
+    attributes:
+      label: "Fabric API / Quilted Fabric API version"
+      description: "Enter the Fabric API or Quilted Fabric API version when applicable, or N/A."
+      placeholder: "Fabric API 0.x or N/A"
+    validations:
+      required: false
 
   - type: dropdown
     id: mc_version
@@ -56,7 +77,9 @@ body:
       label: Minecraft
       description: Supported Minecraft version
       options:
-        - 1.20.1
+        - "1.20"
+        - "1.20.1"
+        - "Other / development build"
     validations:
       required: true
 

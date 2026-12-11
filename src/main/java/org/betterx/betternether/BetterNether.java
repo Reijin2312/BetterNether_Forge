@@ -13,6 +13,7 @@ import org.betterx.betternether.loot.BNLoot;
 import org.betterx.betternether.menu.NetherBrewingStandMenu;
 import org.betterx.betternether.recipes.IntegrationRecipes;
 import org.betterx.betternether.registry.*;
+import org.betterx.betternether.registry.features.configured.NetherVegetation;
 import org.betterx.betternether.tab.CreativeTabs;
 import org.betterx.betternether.world.BNWorldGenerator;
 import org.betterx.worlds.together.util.Logger;
@@ -84,7 +85,10 @@ public class BetterNether {
     }
 
     private void onCommonSetup(final FMLCommonSetupEvent event) {
-        onInitialize();
+        event.enqueueWork(() -> {
+            onInitialize();
+            NetherVegetation.setupBonemealFeatures();
+        });
     }
 
     private void ensureBlocksLoaded(RegisterEvent event) {
