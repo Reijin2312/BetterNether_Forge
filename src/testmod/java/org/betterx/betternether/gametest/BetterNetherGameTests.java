@@ -13,6 +13,19 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.Container;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.BlockPos;
+import org.betterx.betternether.blocks.BlockLucisMushroom;
+import org.betterx.betternether.blocks.BNRenderLayer;
+import org.betterx.bclib.api.v2.generator.BiomePicker;
+import org.betterx.bclib.api.v2.levelgen.biomes.BCLBiome;
+import org.betterx.bclib.api.v2.levelgen.biomes.BiomeAPI;
+import net.minecraft.world.item.BoneMealItem;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.core.Direction;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
 import org.betterx.betternether.registry.NetherBlocks;
 import org.betterx.betternether.registry.NetherGameRules;
 
@@ -220,6 +233,58 @@ public final class BetterNetherGameTests implements FabricGameTest {
             throw new AssertionError("Packaged data failed to load. Recipes: " + missingRecipes + ", loot tables: " + missingLoot);
         }
         org.slf4j.LoggerFactory.getLogger(BetterNetherGameTests.class).info("Loaded all {} mod recipes and {} loot tables", recipeIds.size(), lootIds.size());
+        helper.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void onlyBedHeadsAreVillagerHomes(GameTestHelper helper) {
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            for (boolean occupied : new boolean[]{false, true}) {
+                var bed = Blocks.RED_BED.defaultBlockState()
+                        .setValue(BedBlock.FACING, direction)
+                        .setValue(BedBlock.OCCUPIED, occupied);
+                var head = bed.setValue(BedBlock.PART, BedPart.HEAD);
+                var foot = bed.setValue(BedBlock.PART, BedPart.FOOT);
+                helper.assertTrue(PoiTypes.forState(head).filter(type -> type.is(PoiTypes.HOME)).isPresent(),
+                        "Villagers must be able to claim the head of the bed");
+                helper.assertTrue(PoiTypes.forState(foot).filter(type -> type.is(PoiTypes.HOME)).isEmpty(),
+                        "Villagers must never claim the foot of the bed");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void biomePickerSelectsNewBiomeWithoutAnExplicitRebuild(GameTestHelper helper) {
+        var registry = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        var picker = new BiomePicker(registry);
+        var random = new WorldgenRandom(new LegacyRandomSource(42L));
+        helper.assertTrue(picker.getBiome(random).key.equals(Biomes.THE_VOID),
+                "An empty picker should use the existing void biome");
+        picker.addBiome(new BCLBiome(Biomes.NETHER_WASTES.location(), BiomeAPI.BiomeType.NETHER));
+        helper.assertTrue(picker.getBiome(random).key.equals(Biomes.NETHER_WASTES),
+                "The first lookup must use the newly added valid biome");
+        helper.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void boneMealIsAcceptedByNetherrackMoss(GameTestHelper helper) {
+        var pos = new BlockPos(1, 2, 1);
+        helper.setBlock(pos, NetherBlocks.NETHERRACK_MOSS);
+        helper.setBlock(pos.above(), Blocks.AIR);
+        var stack = new ItemStack(Items.BONE_MEAL);
+        helper.assertTrue(BoneMealItem.growCrop(stack, helper.getLevel(), helper.absolutePos(pos)),
+                "Netherrack Moss must accept bone meal on the server");
+        helper.assertTrue(stack.isEmpty(), "Applying bone meal must consume one item");
+        helper.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+    public void lucisMushroomUsesCutout(GameTestHelper helper) {
+        var mushroom = (BlockLucisMushroom) NetherBlocks.LUCIS_MUSHROOM;
+        helper.assertTrue(mushroom.getRenderLayer() == BNRenderLayer.CUTOUT,
+                "Transparent Lucis Mushroom textures must use the cutout layer");
+        helper.assertTrue(!mushroom.defaultBlockState().canOcclude(), "Lucis Mushroom must not cull supporting faces");
         helper.succeed();
     }
 }
