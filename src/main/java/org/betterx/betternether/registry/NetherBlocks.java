@@ -1,5 +1,6 @@
 package org.betterx.betternether.registry;
 
+import org.betterx.betternether.config.FarmersDelightConfig;
 import org.betterx.betternether.integration.FarmersDelightCompat;
 import org.betterx.bclib.api.v3.tag.BCLBlockTags;
 import org.betterx.bclib.blocks.*;
@@ -358,6 +359,7 @@ public class NetherBlocks extends BlockRegistry {
             new BlockSoulSandstone(),
             "soul_sandstone",
             RecipeCategory.BUILDING_BLOCKS,
+            1,
             Blocks.SOUL_SAND
     );
     public static final Block SOUL_SANDSTONE_CUT = registerMakeable2X2Soul(
@@ -865,13 +867,23 @@ public class NetherBlocks extends BlockRegistry {
             RecipeCategory category,
             Block... sources
     ) {
-        final Block block = registerMakeable2X2(name, result, group, category, sources);
-        TagManager.BLOCKS.add(
-                block,
-                BlockTags.SOUL_FIRE_BASE_BLOCKS,
-                BlockTags.SOUL_SPEED_BLOCKS
-        );
-        return block;
+        return registerMakeable2X2Soul(name, result, group, category, 4, sources);
+    }
+
+    private static Block registerMakeable2X2Soul(
+            String name,
+            Block result,
+            String group,
+            RecipeCategory category,
+            int count,
+            Block... sources
+    ) {
+        registerBlockDirectly(name, result);
+        TagManager.BLOCKS.add(result, BlockTags.SOUL_FIRE_BASE_BLOCKS, BlockTags.SOUL_SPEED_BLOCKS);
+        for (Block source : sources) {
+            RecipesHelper.makeSimpleRecipe2(source, result, count, group, category);
+        }
+        return result;
     }
 
     public static Block registerMakeable2X2(
@@ -968,7 +980,7 @@ public class NetherBlocks extends BlockRegistry {
     }
 
     static {
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+        if (FarmersDelightConfig.isEnabled() && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
             FarmersDelightCompat.registerCabinets();
         }
     }

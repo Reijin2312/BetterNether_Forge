@@ -1,5 +1,6 @@
 package org.betterx.betternether.registry;
 
+import org.betterx.betternether.config.FarmersDelightConfig;
 import org.betterx.betternether.integration.FarmersDelightCompat;
 import org.betterx.betternether.integration.VanillaBackportSpears;
 import net.fabricmc.loader.api.FabricLoader;
@@ -466,7 +467,7 @@ public class NetherItems extends ItemRegistry {
     }
 
     static {
-        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
+        if (FarmersDelightConfig.isEnabled() && net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("farmersdelight")) {
             FarmersDelightCompat.registerKnives();
         }
     }
