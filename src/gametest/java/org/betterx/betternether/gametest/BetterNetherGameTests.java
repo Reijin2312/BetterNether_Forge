@@ -26,6 +26,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.properties.BedPart;
+import org.betterx.betternether.config.FarmersDelightConfig;
 import org.betterx.betternether.registry.NetherBlocks;
 import org.betterx.betternether.registry.NetherGameRules;
 
@@ -127,7 +128,7 @@ public final class BetterNetherGameTests {
         var level = helper.getLevel();
         var cabinetId = ResourceLocation.tryParse("betternether:stalagnate_cabinet");
         var knifeId = ResourceLocation.tryParse("betternether:cincinnasite_knife");
-        boolean installed = ModList.get().isLoaded("farmersdelight");
+        boolean installed = (FarmersDelightConfig.isEnabled() && ModList.get().isLoaded("farmersdelight"));
         var cabinet = BuiltInRegistries.BLOCK.getOptional(cabinetId);
         var knife = BuiltInRegistries.ITEM.getOptional(knifeId);
         helper.assertTrue(cabinet.isPresent() == installed && knife.isPresent() == installed,
@@ -327,7 +328,7 @@ public final class BetterNetherGameTests {
         var recipeIds = recipes.listMatchingResources(server.getResourceManager()).keySet().stream()
                 .filter(id -> id.getNamespace().equals("betternether"))
                 .map(recipes::fileToId)
-                .filter(id -> ModList.get().isLoaded("farmersdelight") || !id.getPath().startsWith("compat/farmersdelight/"))
+                .filter(id -> (FarmersDelightConfig.isEnabled() && ModList.get().isLoaded("farmersdelight")) || !id.getPath().startsWith("compat/farmersdelight/"))
                 .filter(id -> ModList.get().isLoaded("vanillabackport") || !id.getPath().startsWith("compat/vanillabackport/"))
                 .filter(WoodenContent::generatedRecipeEnabled)
                 .filter(id -> !hasExternalWoodenVariant(server.getRecipeManager(), helper.getLevel().registryAccess(), id))
@@ -338,7 +339,7 @@ public final class BetterNetherGameTests {
         var lootIds = lootTables.listMatchingResources(server.getResourceManager()).keySet().stream()
                 .filter(id -> id.getNamespace().equals("betternether"))
                 .map(lootTables::fileToId)
-                .filter(id -> ModList.get().isLoaded("farmersdelight") || !id.getPath().endsWith("_cabinet"))
+                .filter(id -> (FarmersDelightConfig.isEnabled() && ModList.get().isLoaded("farmersdelight")) || !id.getPath().endsWith("_cabinet"))
                 .sorted()
                 .toList();
         if (recipeIds.isEmpty() || lootIds.isEmpty()) {

@@ -4,8 +4,6 @@ import org.betterx.bclib.behaviours.BehaviourBuilders;
 import org.betterx.bclib.behaviours.interfaces.BehaviourClimableVine;
 import org.betterx.bclib.blocks.BlockProperties;
 import org.betterx.bclib.blocks.BlockProperties.TripleShape;
-import org.betterx.betternether.MHelper;
-import org.betterx.betternether.registry.NetherItems;
 import org.betterx.betternether.world.features.DeferedSeedBlock;
 
 import net.minecraft.core.BlockPos;
@@ -22,16 +20,13 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
-import com.google.common.collect.Lists;
 
-import java.util.List;
 import java.util.function.ToIntFunction;
 
 public class BlockLumabusVine extends BlockBaseNotFull implements DeferedSeedBlock, BehaviourClimableVine {
@@ -100,16 +95,6 @@ public class BlockLumabusVine extends BlockBaseNotFull implements DeferedSeedBlo
                 SHAPE) == TripleShape.BOTTOM) ? state : Blocks.AIR.defaultBlockState();
     }
 
-    @Override
-    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        if (state.getValue(SHAPE) == TripleShape.BOTTOM) {
-            return Lists.newArrayList(
-                    new ItemStack(seed, MHelper.randRange(1, 3, RANDOM)),
-                    new ItemStack(NetherItems.GLOWSTONE_PILE, MHelper.randRange(1, 3, RANDOM))
-            );
-        }
-        return Lists.newArrayList();
-    }
 
     @Override
     @OnlyIn(Dist.CLIENT)

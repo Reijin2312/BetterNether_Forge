@@ -4,6 +4,8 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "betternether.refmap.json",
   "mixins": [
+    "LavaBoatMixin",
+    "LavaBoatEntityMixin",
     "FarmersDelightCabinetTypeMixin",
     "AbstractFurnaceBlockEntityMixin",
     "BaseFireBlockMixin",

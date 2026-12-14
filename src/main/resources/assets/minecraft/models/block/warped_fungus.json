@@ -1,8 +1,8 @@
 {
 	"__comment": "Designed by Paulevs with Cubik Studio - https://cubik.studio",
 	"textures": {
-		"particle": "block/warped_fungus",
-		"texture": "block/warped_fungus",
+		"particle": "betternether:block/warped_fungus_model",
+		"texture": "betternether:block/warped_fungus_model",
 		"bottom": "block/warped_fungus_bottom"
 	},
 	"elements": [ 	 
