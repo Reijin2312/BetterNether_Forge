@@ -64,6 +64,8 @@ public class NetherBiomes {
 
     private static void registerBiomeToggle(String path) {
         Configs.BIOMES.getBoolean(BetterNether.MOD_ID + "." + path, "enabled", true);
+        Configs.BIOMES.getFloat(BetterNether.MOD_ID + "." + path, "frequency", 1.0f);
+        Configs.BIOMES.getFloat(BetterNether.MOD_ID + "." + path, "size", 1.0f);
     }
 
     private static void registerNumericProviders() {

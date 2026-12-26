@@ -431,4 +431,14 @@ public final class BetterNetherGameTests {
                 "Bone meal must produce one wall moss item");
         helper.succeed();
     }
+
+    @GameTest(template = TEMPLATE)
+    public static void biomeConfigKeepsDisabledBiomes(GameTestHelper helper) {
+        try {
+            org.betterx.betternether.config.BiomeConfigMigrationTest.run();
+        } catch (java.io.IOException exception) {
+            throw new java.io.UncheckedIOException(exception);
+        }
+        helper.succeed();
+    }
 }
