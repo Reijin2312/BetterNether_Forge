@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/chest_left",
+  "parent": "minecraft:block/chest",
   "textures": {
     "particle": "betternether:block/mushroom_fir_planks"
   }

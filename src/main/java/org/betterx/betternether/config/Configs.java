@@ -14,8 +14,6 @@ import java.lang.reflect.Modifier;
 
 public class Configs {
     static {
-        IgnoredConfigEntries.warnIfDisabled(BetterNether.MOD_ID, "blocks");
-        IgnoredConfigEntries.warnIfDisabled(BetterNether.MOD_ID, "items");
         IgnoredConfigEntries.warnIfDisabled(BetterNether.MOD_ID, "recipes", "recipes in this file");
     }
 
